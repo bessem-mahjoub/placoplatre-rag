@@ -1,0 +1,113 @@
+\chapter{Contexte général et architecture technique}
+
+% Source : journal-complet-pfe-placoplatre-rag.md, Partie A.3 à A.8
+
+    \section{Contexte général}
+
+        \subsection{Présentation de l'entreprise et de l'alternance}
+            % TODO Bassem : Placoplatre, ton service, ta mission d'alternance.
+
+        \subsection{Autres missions et projets menés}
+            % TODO Bassem : brièvement présenter les autres missions/projets
+            % réalisés pendant l'alternance, en dehors du projet de PFE
+            % détaillé dans ce rapport (pour situer ce projet dans un
+            % contexte professionnel plus large).
+
+    \section{Vue d'ensemble de l'architecture}
+        % Schéma complet du pipeline (figure~\ref{fig:architecture-generale}) :
+        % Claude API -> Kafka -> Fabric (Bronze/Silver/Gold), orchestré par
+        % Airflow ; Silver -> Neo4j, Gold -> DuckDB ; Neo4j + DuckDB ->
+        % GraphRAG -> FastAPI -> Streamlit.
+
+        \begin{figure}[!ht]
+            \centering
+            \begin{tikzpicture}[
+                node distance=8mm and 12mm,
+                box/.style={draw, rounded corners, align=center,
+                    minimum height=9mm, minimum width=30mm, font=\small,
+                    fill=gray!8},
+                arr/.style={->, thick}
+            ]
+                \node[box] (claude) {Claude API\\(génération de données)};
+                \node[box, below=of claude] (kafka) {Kafka\\(streaming)};
+
+                \node[box, below=14mm of kafka] (bronze) {Lakehouse\\Bronze};
+                \node[box, right=of bronze] (silver) {Lakehouse\\Silver};
+                \node[box, right=of silver] (gold) {Lakehouse\\Gold};
+
+                \node[box, dashed, above=4mm of bronze, xshift=27mm,
+                    minimum width=70mm] (airflow) {Airflow (orchestration @daily)};
+
+                \node[box, below=12mm of silver, xshift=-15mm] (neo4j) {Neo4j AuraDB\\(Knowledge Graph)};
+                \node[box, below=12mm of gold, xshift=15mm] (duckdb) {DuckDB\\(KPI Gold)};
+
+                \node[box, below=14mm of neo4j, xshift=15mm] (graphrag) {GraphRAG\\(LangChain + Claude API)};
+                \node[box, below=of graphrag] (fastapi) {FastAPI\\(endpoint /chat)};
+                \node[box, below=of fastapi] (streamlit) {Streamlit\\(interface chatbot)};
+
+                \draw[arr] (claude) -- (kafka);
+                \draw[arr] (kafka) -- (bronze);
+                \draw[arr] (bronze) -- (silver);
+                \draw[arr] (silver) -- (gold);
+                \draw[arr] (silver) -- (neo4j);
+                \draw[arr] (gold) -- (duckdb);
+                \draw[arr] (neo4j) -- (graphrag);
+                \draw[arr] (duckdb) -- (graphrag);
+                \draw[arr] (graphrag) -- (fastapi);
+                \draw[arr] (fastapi) -- (streamlit);
+            \end{tikzpicture}
+            \caption{Architecture générale du projet : ingestion temps réel,
+                architecture médaillon Microsoft Fabric orchestrée par
+                Airflow, puis chatbot GraphRAG (Neo4j + DuckDB + LangChain)
+                exposé via FastAPI et Streamlit.}
+            \label{fig:architecture-generale}
+        \end{figure}
+
+    \section{Stack technique}
+        % Détailler le rôle exact de chaque brique (cf. tableau A.4 du
+        % journal) dans les sous-sections ci-dessous.
+
+        \subsection{Claude API}
+            % Génère les données synthétiques, les requêtes Cypher, et
+            % rédige les réponses du chatbot (3 usages différents).
+
+        \subsection{Kafka}
+            % Ingestion streaming des données générées (producer Python,
+            % 80 messages/run).
+
+        \subsection{Microsoft Fabric}
+            % Workspace Placoplatre-RAG, 3 Lakehouses (Bronze/Silver/Gold),
+            % 2 notebooks PySpark, contrainte FriendlyNameSupportDisabled
+            % sur OneLake (utilisation des GUID).
+
+        \subsection{Airflow}
+            % DAG placoplatre\_pipeline, 4 tâches enchaînées (generate\_data,
+            % kafka\_producer, bronze\_to\_silver, silver\_to\_gold),
+            % conteneurisé avec Docker.
+
+        \subsection{Neo4j AuraDB}
+            % Knowledge Graph des relations métier, accès via Query API
+            % HTTP (contournement du driver Bolt bloqué localement).
+
+        \subsection{DuckDB}
+            % Couche analytique SQL locale, réplique des KPI agrégés de la
+            % couche Gold de Fabric.
+
+        \subsection{LangChain}
+            % Orchestration de la chaîne GraphRAG (prompt -> LLM ->
+            % récupération -> LLM), composants ChatAnthropic/ChatPromptTemplate/LCEL.
+
+        \subsection{FastAPI}
+            % Backend qui expose le GraphRAG en API (endpoint /chat,
+            % historique de conversation).
+
+        \subsection{Streamlit}
+            % Interface de chat pour l'utilisateur final.
+
+        \subsection{Data Contracts}
+            % Contrats YAML + validateur Python garantissant le respect du
+            % schéma métier des données générées par IA.
+
+        \subsection{Docker}
+            % Conteneurisation de l'ensemble de la plateforme (pipeline de
+            % données et chatbot) via Docker Compose.

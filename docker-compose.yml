@@ -1,0 +1,125 @@
+services:
+
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.5.0
+    container_name: placoplatre-zookeeper
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    ports:
+      - "2181:2181"
+    networks:
+      - placoplatre-network
+
+  kafka:
+    image: confluentinc/cp-kafka:7.5.0
+    container_name: placoplatre-kafka
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+      - "29092:29092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,PLAINTEXT_HOST://localhost:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,PLAINTEXT_HOST://0.0.0.0:29092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+      KAFKA_LOG_RETENTION_HOURS: 168
+    networks:
+      - placoplatre-network
+
+  schema-registry:
+    image: confluentinc/cp-schema-registry:7.5.0
+    container_name: placoplatre-schema-registry
+    depends_on:
+      - kafka
+    ports:
+      - "8081:8081"
+    environment:
+      SCHEMA_REGISTRY_HOST_NAME: schema-registry
+      SCHEMA_REGISTRY_KAFKASTORE_BOOTSTRAP_SERVERS: kafka:9092
+    networks:
+      - placoplatre-network
+
+  kafka-ui:
+    image: provectuslabs/kafka-ui:latest
+    container_name: placoplatre-kafka-ui
+    depends_on:
+      - kafka
+      - schema-registry
+    ports:
+      - "8080:8080"
+    environment:
+      KAFKA_CLUSTERS_0_NAME: placoplatre
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:9092
+      KAFKA_CLUSTERS_0_SCHEMAREGISTRY: http://schema-registry:8081
+    networks:
+      - placoplatre-network
+
+  airflow:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.airflow
+    container_name: placoplatre-airflow
+    depends_on:
+      - kafka
+    ports:
+      - "8085:8080"
+    env_file:
+      - .env
+    environment:
+      AIRFLOW__CORE__EXECUTOR: SequentialExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: sqlite:////opt/airflow/airflow.db
+      AIRFLOW__CORE__FERNET_KEY: ""
+      AIRFLOW__WEBSERVER__SECRET_KEY: "placoplatre_secret"
+      FABRIC_WORKSPACE_ID: "05637c1f-e6fd-4965-9285-d4014fabd000"
+      FABRIC_NB001_ID: "eea71aae-7461-4d1a-a7ed-adacbd25f9ff"
+      FABRIC_NB002_ID: "2c19a7d2-a003-4e82-8f2c-0fc6173e22e3"
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags
+      - ./airflow/logs:/opt/airflow/logs
+      - ./data:/opt/airflow/data
+    command: >
+      bash -c "airflow standalone"
+    networks:
+      - placoplatre-network
+
+  graphrag-api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.graphrag
+    container_name: placoplatre-graphrag-api
+    command: uvicorn src.api.main:app --host 0.0.0.0 --port 8000
+    env_file:
+      - .env
+    volumes:
+      - ./duckdb:/app/duckdb
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    networks:
+      - placoplatre-network
+
+  graphrag-interface:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.graphrag
+    container_name: placoplatre-graphrag-interface
+    command: streamlit run src/interface/app.py --server.address=0.0.0.0 --server.port=8501
+    depends_on:
+      - graphrag-api
+    environment:
+      GRAPHRAG_API_URL: http://graphrag-api:8000
+    ports:
+      - "8501:8501"
+    restart: unless-stopped
+    networks:
+      - placoplatre-network
+
+networks:
+  placoplatre-network:
+    driver: bridge

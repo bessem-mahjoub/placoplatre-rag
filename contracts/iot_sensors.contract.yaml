@@ -1,0 +1,73 @@
+dataset: iot_sensors
+version: 1.0.0
+description: >
+  Relevés de capteurs IoT (température, humidité, pression, vitesse,
+  vibration) sur les machines M1-M5 des lignes L1-L4.
+owner: data-engineering-pfe
+data_file: iot_sensors.json
+primary_key: sensor_id
+sla:
+  freshness_hours: 1
+  min_records_per_run: 1
+
+fields:
+  - name: sensor_id
+    type: string
+    required: true
+    unique: true
+    pattern: "^SNS-\\d{4}$"
+  - name: timestamp
+    type: datetime
+    format: "%Y-%m-%d %H:%M:%S"
+    required: true
+  - name: line_id
+    type: string
+    required: true
+    enum: [L1, L2, L3, L4]
+  - name: machine_id
+    type: string
+    required: true
+    enum: [M1, M2, M3, M4, M5]
+  - name: sensor_type
+    type: string
+    required: true
+    enum: [temperature, humidity, pressure, speed, vibration]
+  - name: value
+    type: float
+    required: true
+  - name: unit
+    type: string
+    required: true
+    enum: ["C", "%", "bar", "rpm", "mm/s"]
+  - name: status
+    type: string
+    required: true
+    enum: [normal, warning, critical]
+  - name: anomaly_detected
+    type: boolean
+    required: true
+
+business_rules:
+  - name: unit_matches_sensor_type
+    per_type_units:
+      temperature: "C"
+      humidity: "%"
+      pressure: "bar"
+      speed: "rpm"
+      vibration: "mm/s"
+    description: >
+      L'unité doit correspondre au type de capteur (validé sur les 30
+      enregistrements de référence : mapping 1-pour-1 strict).
+  - name: value_within_physical_range
+    per_type_ranges:
+      temperature: {min: 0, max: 200}
+      humidity: {min: 0, max: 100}
+      pressure: {min: 0, max: 10}
+      speed: {min: 0, max: 3000}
+      vibration: {min: 0, max: 50}
+    description: >
+      La valeur mesurée doit rester dans une plage physiquement plausible
+      pour le type de capteur (marges au-delà des valeurs observées dans
+      les données de référence, pour laisser passer de vraies anomalies
+      sans rejeter des mesures physiquement impossibles comme une
+      température négative ou une vitesse négative).

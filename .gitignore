@@ -1,0 +1,18 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+airflow/logs/
+airflow/logs/*
+*.log
+.DS_Store
+node_modules/
+.ipynb_checkpoints/
+
+# DuckDB analytics layer (S1)
+duckdb/*.duckdb
+data/gold/*.parquet
+data/silver/*.parquet
+backup_juin_2026/
+Claude outputs/

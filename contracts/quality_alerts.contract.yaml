@@ -1,0 +1,71 @@
+dataset: quality_alerts
+version: 1.0.0
+description: >
+  Alertes qualité déclenchées sur les lignes de production (dépassement de
+  seuils physiques/chimiques : humidité, épaisseur, durcissement, poids,
+  défauts de surface). Le sens de la comparaison mesure/seuil dépend du
+  type d'alerte (excès pour humidity_excess, insuffisance pour
+  hardening_issue, sens variable pour thickness_deviation/weight_anomaly) :
+  ce n'est donc pas une règle métier uniforme, seulement un champ informatif.
+owner: data-engineering-pfe
+data_file: quality_alerts.json
+primary_key: alert_id
+sla:
+  freshness_hours: 24
+  min_records_per_run: 1
+
+fields:
+  - name: alert_id
+    type: string
+    required: true
+    unique: true
+    pattern: "^ALT-\\d{4}-\\d{4}$"
+  - name: timestamp
+    type: datetime
+    format: "%Y-%m-%d %H:%M:%S"
+    required: true
+  - name: line_id
+    type: string
+    required: true
+    enum: [L1, L2, L3, L4]
+  - name: product_type
+    type: string
+    required: true
+    enum: [BA13, BA18, BA25, AquaBoard, FireStop]
+  - name: alert_type
+    type: string
+    required: true
+    enum: [humidity_excess, hardening_issue, surface_defect, thickness_deviation, weight_anomaly]
+  - name: severity
+    type: string
+    required: true
+    enum: [low, medium, high, critical]
+  - name: measured_value
+    type: float
+    required: true
+  - name: threshold_value
+    type: float
+    required: true
+  - name: unit
+    type: string
+    required: true
+    enum: ["%", "Shore D", "défauts/m²", "kg/m²", "mm"]
+  - name: resolved
+    type: boolean
+    required: true
+  - name: resolution_time_minutes
+    type: integer
+    required: false
+    nullable: true
+    min: 0
+  - name: description
+    type: string
+    required: true
+
+business_rules:
+  - name: resolution_time_iff_resolved
+    expression: "(resolution_time_minutes is not None) == resolved"
+    description: >
+      Un temps de résolution est renseigné si et seulement si l'alerte est
+      marquée comme résolue (validé sur les 15 enregistrements de
+      référence : biconditionnel strict).

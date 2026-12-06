@@ -1,0 +1,38 @@
+% Page layout, structure
+\usepackage[left=1.5cm,right=1.5cm,top=1.5cm,bottom=3cm]{geometry}
+\usepackage{titlesec}          % Redefine sectioning
+\usepackage{fancyhdr}          % Headers/footers (depends on geometry)
+\usepackage{enumitem}          % Better control of itemize/enumerate
+
+% Encoding, language, fonts
+\usepackage[T1]{fontenc}            % Always before fonts
+\usepackage{lmodern}                % Load fonts early
+\usepackage[french,english]{babel}  % Load after fonts/encoding
+
+% Graphics and colors
+\usepackage{graphicx}          % Images
+\usepackage{xcolor}     % Colors (load before colortbl!)
+\usepackage{colortbl}          % Colored tables
+\usepackage{minted}            % Syntax highlighting (needs -shell-escape)
+\usepackage[most]{tcolorbox}   % Nice colored boxes (after xcolor)
+
+% Symbols and math
+\usepackage{amssymb}           % Extra math symbols
+
+% Lists, layout helpers
+\usepackage{multicol}          % Multi-column environment
+
+
+% Hyperlinks (should be last, it patches lots of things)
+\usepackage{hyperref}          % Always load near the end
+
+% Conditionals and string tools (safe at the end)
+\usepackage{ifthen}
+\usepackage{xstring}
+
+\usepackage{etoolbox}
+\usepackage{pgffor}
+
+\usepackage{lipsum}
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning,shadows}

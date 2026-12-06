@@ -1,0 +1,23 @@
+# Image partagee pour le chatbot GraphRAG (S3) : sert a la fois le
+# backend FastAPI et l'interface Streamlit -- docker-compose.yml choisit
+# quoi lancer via `command:` pour chaque service.
+FROM python:3.12-slim
+
+WORKDIR /app
+
+# Installe les dependances des 3 sous-projets (rag, api, interface)
+COPY src/rag/requirements.txt src/rag/requirements.txt
+COPY src/api/requirements.txt src/api/requirements.txt
+COPY src/interface/requirements.txt src/interface/requirements.txt
+RUN pip install --no-cache-dir \
+    -r src/rag/requirements.txt \
+    -r src/api/requirements.txt \
+    -r src/interface/requirements.txt
+
+# Code source (le .env n'est PAS copie dans l'image -- il est injecte au
+# lancement via `env_file` dans docker-compose.yml)
+COPY src/rag src/rag
+COPY src/api src/api
+COPY src/interface src/interface
+
+EXPOSE 8000 8501

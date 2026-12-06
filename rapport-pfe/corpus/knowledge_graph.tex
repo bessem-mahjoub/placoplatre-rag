@@ -1,0 +1,23 @@
+\chapter{Construction du Knowledge Graph (S2)}
+
+% Source : journal-complet-pfe-placoplatre-rag.md, Partie D
+
+    \section{Choix de la source : la couche Silver}
+        % Pourquoi Silver plutôt que Bronze ou Gold pour construire le
+        % graphe (granularité entités/événements individuels).
+
+    \section{Modèle de graphe}
+        % Nœuds (Ligne, Machine, TypeProduit, TypeDefaut, Saison,
+        % RapportProduction, AlerteQualite, TicketMaintenance) et relations.
+        % Insérer le schéma du graphe (figure).
+        % Anomalie de données détectée : hypothèse "1 machine = 1 ligne"
+        % invalidée par les données réelles (many-to-many), cf. D.3.
+
+    \section{Génération et chargement du graphe}
+        % Script de génération du Cypher (284 instructions, idempotent),
+        % chargement dans Neo4j Aura via Aura Query Studio.
+
+    \section{Vérification de cohérence}
+        % 77 nœuds / 193 relations, cohérence vérifiée avec les données
+        % source. Requête démo de pattern discovery (défaut récurrent sur
+        % L4).

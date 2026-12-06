@@ -1,0 +1,334 @@
+%------------------------------------------------------------------------------%
+%------------------------------------------------------------------------------%
+%                            Aivancity Core Style                              %
+%    - aivancityBook: lectures, article, etc.                                  %
+%    - aivancityBeamer: slides, presentations, etc.                            %
+%                                                                              %
+%   This package propose a template for both book style and beamer, colored    %
+%   with the aivancity identity, change aiMainColor and aiSubColor if needed   %
+%                                                                              % 
+%   The Core package is abstract and should not be used alone.                 %
+%   Please use either aivancityBook or aivancityBeamer according to your needs %
+%                                               By E. MAUFFRET (2025)          %
+%------------------------------------------------------------------------------%
+\ProvidesPackage{sty/aivancity}
+
+%------------------------------------------------------------------------------%
+%------------------------------------------------------------------------------%
+%%                                Packages                                    %% 
+%------------------------------------------------------------------------------%
+\input{sty/package} 
+
+%------------------------------------------------------------------------------%
+%------------------------------------------------------------------------------% 
+%                                  Colors                                      % 
+% --- Main color: aivancity blue                                               %
+% --- Sub color: aivancity gold                                                %
+%------------------------------------------------------------------------------%
+\definecolor{aiMainColor}{RGB}{90, 94, 130} 
+\definecolor{aiSubColor}{RGB}{153, 111, 17} 
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+%%                            Variables & Settings                            %% 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+\newcounter{qid}
+\setlist{nolistsep} 
+%------------------------------------------------------------------------------%
+%------------------------------------------------------------------------------%
+%                               Programs List                                  %
+%   Aliases to allow multiples form for writing the programs with \setgroup    %
+%------------------------------------------------------------------------------% 
+\def\pge{pge,PGE,Programme Grande Ecole,Programme Grande École,programme grande ecole,programme grande école,PROGRAMME GRANDE ECOLE,PROGRAMME GRANDE ÉCOLE} 
+\def\msc{msc,MSc,MSC,Master of Science,Master Of Science,Master of SCience,Master Of SCience,MASTER OF SCIENCE} 
+\def\de{de,DE,Data Engineering,Data Eng,decc,DECC,Data Engineering and Cloud Computing,Data Engineering And Cloud Computing} 
+\def\dm{dm,DM,Data Management,Data Manag} 
+\def\aib{aib,AIB,Artificial Intelligence for Business,AI for Business} \def\aig{aig,aigen,AIG,AIGen,AIGEN,Generative Artificial Intelligence,Gen AI} 
+\def\ms{de,dm,aib,aig} 
+\def\firstyear{1.,1-} 
+\def\secondyear{2.,2-} 
+\def\firstsemester{.1,-1,First Sem,Premier Sem,first sem,First sem,Premier sem} \def\secondsemester{.2,-2,Second Sem,second sem,Second sem} 
+
+%------------------------------------------------------------------------------%
+%------------------------------------------------------------------------------% 
+%                                 Commands                                     % 
+%------------------------------------------------------------------------------% 
+
+% --- Placeholders
+% --- Make sure those commands exists 
+\providecommand{\lang}{} 
+\providecommand{\group}{} 
+\providecommand{\lecture}{} 
+\providecommand{\subtitle}{} 
+
+% --- Setters for the user
+% --- setlang: define language: fr/french/francais or en/english/anglais
+% --- setgoup: define the group: cf programs list
+% --- setcourse: define the course: short key, see coursedb for the list 
+%                        A compacted list may be provided at future time
+\providecommand{\setlang}[1]{%
+    \ifthenelse{\equal{#1}{fr} \OR \equal{#1}{french} \OR \equal{#1}{francais}}{% 
+        \renewcommand{\lang}{fr}%
+    }{}% 
+    \ifthenelse{\equal{#1}{en} \OR \equal{#1}{english} \OR \equal{#1}{anglais}}{%
+        \renewcommand{\lang}{en}%
+    }{}% 
+    \updatelanguage
+}
+
+\providecommand{\setgroup}[1]{% 
+    \def\period{} 
+    \def\class{} 
+    \def\year{}% 
+    % Loop through all modules 
+    \foreach \tmp in \pge{\IfSubStr{#1}{\tmp}{\gdef\class{PGE}\gdef\lclass{pge}}{}}% 
+    \foreach \tmp in \de{\IfSubStr{#1}{\tmp}{\gdef\class{MSc. DE}\gdef\lclass{mscde}}{}}% 
+    \foreach \tmp in \dm{\IfSubStr{#1}{\tmp}{\gdef\class{MSc. DM}\gdef\lclass{mscdm}}{}}% 
+    \foreach \tmp in \aib{\IfSubStr{#1}{\tmp}{\gdef\class{MSc. AIB}\gdef\lclass{mscaib}}{}}% 
+    \foreach \tmp in \aig{\IfSubStr{#1}{\tmp}{\gdef\class{MSc. AIGen}\gdef\lclass{mscaigen}}{}}% 
+    % Year detection 
+    \foreach \tmp in \firstyear{\IfSubStr{#1}{\tmp}{\gdef\year{1}}{}}% 
+    \foreach \tmp in \secondyear{\IfSubStr{#1}{\tmp}{\gdef\year{2}}{}}% 
+    % Semester/period detection 
+    \foreach \tmp in \firstsemester{\IfSubStr{#1}{\tmp}{\gdef\period{1}}{}}% 
+    \foreach \tmp in \secondsemester{\IfSubStr{#1}{\tmp}{\gdef\period{2}}{}}% 
+    %Expand fully 
+    \edef\promo{\year.\period}
+    \edef\key{\lclass\year.\period}% 
+    \edef\group{\class\space\year\period}% 
+  
+} 
+
+\providecommand{\setcourse}[1]{%
+    \renewcommand{\lecture}{#1}%
+}
+\providecommand\basepath{corpus/}
+
+\providecommand{\corpus}{%
+    \InputIfFileExists{\basepath/toc}{}{}
+    \foreach \chap in \chapters{%
+        \ifthenelse{\equal{\chap}{}}{}{
+            \InputIfFileExists{\basepath/\chap}{}{}%
+        }
+    }
+}
+
+\newcommand{\setsubtitle}[1]{  
+    \renewcommand{\subtitle}{#1}% 
+}
+% --- Various
+% --- <chapter/section>title: define the chapter/section title
+% --- <chap/sec>title: intern usage to call the correct version
+% --- updatelanguage: update the language (chapter/chapitre, ...)
+%     needed to be called both in the package and atBeginDocument
+% --- course: course definition in DB. See sty/coursesdb
+% --- useCourseTitle: define the title and subtitle 
+
+\makeatletter
+
+\providecommand{\chaptertitle}[2]{
+    \ifstrequal{#1}{fr}{
+        \gdef\chaptertitlefr{#2}
+    }{}
+    \ifstrequal{#1}{en}{
+        \gdef\chaptertitleen{#2}
+    }{}
+}
+
+\providecommand{\updatelanguage}{% 
+    \ifdefstring{\lang}{fr}{
+        \selectlanguage{french} 
+    }{}% 
+    \ifdefstring{\lang}{en}{ 
+        \selectlanguage{english}
+    }{}% 
+} 
+
+\providecommand\chaptitle{%
+    \csname chaptertitle\lang\endcsname
+}
+
+\providecommand{\sectiontitle}[2]{
+    \ifstrequal{#1}{fr}{
+        \gdef\sectiontitlefr{#2}
+    }{}
+    \ifstrequal{#1}{en}{
+        \gdef\sectiontitleen{#2}
+    }{}
+}
+
+\providecommand\sectitle{%
+    \csname sectiontitle\lang\endcsname
+}
+
+
+\newcommand{\raisedrule}[2][0em]{
+    \leavevmode\leaders\hbox{\rule[#1]{1pt}{#2}}\hfill\kern0pt
+} 
+
+\newcommand{\pullqid}{\thesection} 
+
+%------------------------------------------------------------------------------%
+%------------------------------------------------------------------------------% 
+%                               Environments                                   % 
+%------------------------------------------------------------------------------% 
+
+% --- examples: programs/syntaxes examples in python
+% --- out: output (stdout/terminal) 
+\usemintedstyle{tango}
+\ProvideDocumentEnvironment{examples}{}{%
+    \VerbatimEnvironment
+    \begin{minted}[frame=lines,
+                 framesep=1mm,
+                 baselinestretch=1,
+                 showspaces=false,
+                 fontsize=\footnotesize,
+                 linenos,
+                 bgcolor=aiMainColor!25]{python}%
+                }{%
+    \end{minted}
+}
+
+\ProvideDocumentEnvironment{jexamples}{}{%
+    \VerbatimEnvironment
+    \begin{minted}[frame=lines,
+                 framesep=1mm,
+                 baselinestretch=1,
+                 showspaces=false,
+                 fontsize=\footnotesize,
+                 linenos,
+                 bgcolor=aiMainColor!25]{java}%
+                }{%
+    \end{minted}
+}
+
+\DefineVerbatimEnvironment{outpy}{Verbatim}{
+    fillcolor=aiMainColor, showspaces=false, numbers=left, numbersep=4mm,
+    frame=lines, framerule=0.3mm
+}
+
+\newenvironment{out}{\VerbatimEnvironment\begin{outpy}[]}{\end{outpy}}  
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+%%                             Style Formating                                %% 
+%% - Title Page                                                               %%
+%% - Chapters, Sections, SubSections                                          %%
+%% - Footers/Headers                                                          %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+\pagestyle{fancy} 
+\fancyfoot[CO,CE]{\myfooter} 
+\fancyhead[RO,LE]{\includegraphics[width=1cm]{sty/img/aivancityLogo.png}} 
+\fancypagestyle{plain}{% 
+    \fancyhf{}
+    \fancyfoot[CO,CE]{\myfooter}
+    \fancyhead[RO,LE]{\includegraphics[width=1cm]{sty/img/aivancityLogo.png}} 
+} 
+
+\newcommand{\atright}[1]{%
+  %\unskip % remove a possible space in front
+  \hfil % glue for centering
+  \makebox[0pt][r]{#1}% the tag at the right
+  \hfilneg % to countermand the \rightskip
+  \hspace{0pt}% \par removes a glob of glue
+  \par % ensure the line is ended
+}
+\setlength{\headheight}{32.0473pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+%%                                  Title Page                                %% 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+\makeatletter 
+\renewcommand{\maketitle}{%
+    \begin{titlepage} 
+    \begin{tikzpicture}[remember picture,overlay]
+      % --- Background ---
+      \fill[white] (current page.south west) rectangle (current page.north east);
+
+      % --- Oblique colored shape on the left ---
+      \fill[aiMainColor]
+        ($(current page.north west)+(0,0)$) --
+        ($(current page.north west)+(4,0)$) --
+        ($(current page.south west)+(2.2,0)$) --
+        ($(current page.south west)+(0,0)$) -- cycle;
+
+      % --- Secondary gold accent along the edge ---
+      \fill[aiSubColor]
+        ($(current page.north west)+(3.6,0)$) --
+        ($(current page.north west)+(4.1,0)$) --
+        ($(current page.south west)+(2.3,0)$) --
+        ($(current page.south west)+(1.8,0)$) -- cycle;
+
+    \end{tikzpicture}
+    
+        \AddToHook{cmd/section/before}{\setcounter{qid}{0}}% 
+        \centering 
+        \IfFileExists{sty/img/aivancity.png}{% 
+            \begin{center}
+                \includegraphics[width=0.5\textwidth]{\enterpriselogo}
+            \end{center}% 
+        }{}% 
+        \vspace*{0pt} \vfill 
+        \noindent\textcolor{aiSubColor}{\rule{\textwidth}{2pt}}\par
+        {\Huge\itshape\fontfamily{ppl}\selectfont \@title \par} 
+        {\Huge\itshape\fontfamily{ppl}\selectfont \subtitle{}\par} 
+        \vspace{0.8em} {\Large\itshape\fontfamily{ppl}\selectfont \group{} --- \@date\par} 
+        \vspace{1.2em} {\large\itshape\fontfamily{ppl}\selectfont \@author\par} 
+        \noindent\textcolor{aiSubColor}{\rule{\textwidth}{2pt}}\par
+        \vfill 
+        \IfFileExists{sty/img/aivancity.png}{% 
+            \begin{center}
+                \includegraphics[width=0.5\textwidth]{sty/img/aivancity.png}
+            \end{center}% 
+        }{}% 
+    \end{titlepage} 
+} 
+\makeatother 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+%%                              Section & Chapter                             %% 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\titlespacing*{\chapter}{0pt}{50pt}{40pt}
+\titleclass{\chapter}{straight}
+\titleclass{\section}{straight}
+
+\titleformat{\chapter}[hang]
+    {\clearpage\normalfont\LARGE\bfseries\itshape\fontfamily{ppl}\selectfont\color{aiSubColor}}
+    {\raggedright \textcolor{aiMainColor}{\chaptername\ \thechapter:}}
+    {10pt}{}
+
+\titleformat{\section}[frame]
+    {\normalfont\Large\bfseries\itshape\fontfamily{ppl}\selectfont \color{aiSubColor}}
+    {\filright \footnotesize \enspace \textcolor{aiMainColor}{Part \thesection}\enspace}
+    {6pt}
+    {\bfseries\filcenter\color{aiMainColor}}
+
+\titleformat{\subsection}[frame]
+    {\color{aiSubColor}}
+    {\filleft \footnotesize \bfseries \enspace \textcolor{aiMainColor}\thesubsection\enspace}
+    {3pt}
+    {\bfseries\color{aiMainColor}}
+    
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                              Headers & Footers                             %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+\newcommand{\myfooter}{% 
+    \noindent\rule{\textwidth}{1pt} 
+    \textcolor{aiMainColor}{\textbf{aivancity School of AI \& Data for Business \& Society}}%
+    {\atright \thepage}% 
+    \textcolor{aiSubColor}{La Grande Ecole de l’Intelligence Artificielle et de la Data}% 
+} 
+
+%------------------------------------------------------------------------------%
+%------------------------------------------------------------------------------%  
+%                                   Misc.                                      % 
+% --- Reupadte language at document start                                      %
+% --- Reload the course to set title                                           %
+% For some reasons, LaTeX needs to reload thoses actions atBeginDoc.           %
+%------------------------------------------------------------------------------%  
+\AtBeginDocument{\updatelanguage}
+
+\InputIfFileExists{sty/coursesdb}{}{}
+%------------------------------------------------------------------------------%
+%------------------------------------------------------------------------------%  
+%                                End of Package                                % 
+%------------------------------------------------------------------------------%  

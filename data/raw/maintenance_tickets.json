@@ -1,0 +1,265 @@
+[
+  {
+    "ticket_id": "TKT-2026-0091",
+    "timestamp": "2026-05-14 10:32:31",
+    "machine_id": "M1",
+    "line_id": "L1",
+    "incident_type": "breakdown",
+    "priority": "urgent",
+    "status": "closed",
+    "downtime_hours": 3.5,
+    "technician_id": "TECH-001",
+    "root_cause": "Usure excessive de la courroie de transmission due à un manque de lubrification. La tension était incorrecte.",
+    "action_taken": "Remplacement de la courroie et ajustement de la tension. Nettoyage des poulies et application de lubrifiant.",
+    "parts_replaced": [
+      "courroie de transmission",
+      "joint d'étanchéité"
+    ],
+    "cost_euros": 385.5
+  },
+  {
+    "ticket_id": "TKT-2026-0092",
+    "timestamp": "2025-10-25 08:11:52",
+    "machine_id": "M2",
+    "line_id": "L2",
+    "incident_type": "preventive",
+    "priority": "medium",
+    "status": "closed",
+    "downtime_hours": 2.0,
+    "technician_id": "TECH-002",
+    "root_cause": "Maintenance préventive planifiée selon le calendrier de service. Inspections visuelles routinières.",
+    "action_taken": "Changement des filtres hydrauliques, vérification des capteurs de pression et calibrage des têtes de découpe.",
+    "parts_replaced": [
+      "filtre hydraulique principal",
+      "filtre secondaire"
+    ],
+    "cost_euros": 450.0
+  },
+  {
+    "ticket_id": "TKT-2026-0093",
+    "timestamp": "2025-11-18 07:32:05",
+    "machine_id": "M3",
+    "line_id": "L3",
+    "incident_type": "corrective",
+    "priority": "high",
+    "status": "in_progress",
+    "downtime_hours": 1.5,
+    "technician_id": "TECH-003",
+    "root_cause": "Capteur de température défaillant causant des lectures inexactes. Le système de refroidissement s'était arrêté de façon intermittente.",
+    "action_taken": "Remplacement du capteur de température défaillant. Test de validation du système de refroidissement.",
+    "parts_replaced": [
+      "capteur de température PT100"
+    ],
+    "cost_euros": 275.0
+  },
+  {
+    "ticket_id": "TKT-2026-0094",
+    "timestamp": "2026-06-01 11:29:27",
+    "machine_id": "M4",
+    "line_id": "L1",
+    "incident_type": "emergency",
+    "priority": "urgent",
+    "status": "closed",
+    "downtime_hours": 5.25,
+    "technician_id": "TECH-004",
+    "root_cause": "Rupture complète du cylindre hydraulique principal due à une surcharge de pression. Une vanne de sécurité défaillante n'a pas fonctionné correctement.",
+    "action_taken": "Remplacement d'urgence du cylindre hydraulique et réparation de la vanne de sécurité. Contrôle complet du système hydraulique.",
+    "parts_replaced": [
+      "cylindre hydraulique principal",
+      "vanne de sécurité",
+      "joints toriques"
+    ],
+    "cost_euros": 2150.75
+  },
+  {
+    "ticket_id": "TKT-2026-0095",
+    "timestamp": "2026-06-16 09:14:06",
+    "machine_id": "M1",
+    "line_id": "L2",
+    "incident_type": "preventive",
+    "priority": "low",
+    "status": "closed",
+    "downtime_hours": 1.0,
+    "technician_id": "TECH-005",
+    "root_cause": "Entretien préventif régulier des moteurs électriques. Nettoyage des bobinages et vérification de l'isolation.",
+    "action_taken": "Nettoyage complet du moteur, inspection des bobinages et application d'un produit protecteur contre l'humidité.",
+    "parts_replaced": [],
+    "cost_euros": 150.0
+  },
+  {
+    "ticket_id": "TKT-2026-0096",
+    "timestamp": "2026-09-02 18:51:32",
+    "machine_id": "M5",
+    "line_id": "L4",
+    "incident_type": "breakdown",
+    "priority": "high",
+    "status": "closed",
+    "downtime_hours": 4.0,
+    "technician_id": "TECH-001",
+    "root_cause": "Engrenage de réduction usé causant des vibrations anormales. Les dents étaient fortement endommagées.",
+    "action_taken": "Remplacement complet de l'engrenage de réduction et alignement des arbres de transmission.",
+    "parts_replaced": [
+      "engrenage de réduction",
+      "paliers à billes",
+      "huile de réducteur"
+    ],
+    "cost_euros": 1875.25
+  },
+  {
+    "ticket_id": "TKT-2026-0097",
+    "timestamp": "2026-05-24 08:29:48",
+    "machine_id": "M2",
+    "line_id": "L3",
+    "incident_type": "corrective",
+    "priority": "medium",
+    "status": "closed",
+    "downtime_hours": 2.5,
+    "technician_id": "TECH-002",
+    "root_cause": "Fuite mineure au niveau du joint d'étanchéité du piston. L'huile hydraulique s'échappait progressivement.",
+    "action_taken": "Remplacement du joint d'étanchéité et nettoyage de la surface du piston. Remplissage du circuit hydraulique.",
+    "parts_replaced": [
+      "joint d'étanchéité piston",
+      "joint torique"
+    ],
+    "cost_euros": 320.5
+  },
+  {
+    "ticket_id": "TKT-2026-0098",
+    "timestamp": "2026-04-16 10:17:02",
+    "machine_id": "M3",
+    "line_id": "L1",
+    "incident_type": "preventive",
+    "priority": "low",
+    "status": "closed",
+    "downtime_hours": 1.5,
+    "technician_id": "TECH-003",
+    "root_cause": "Inspection planifiée et graissage des roulements. Contrôle d'usure des pièces de contact.",
+    "action_taken": "Graissage complet des roulements et inspection visuelle des pièces d'usure. Échange des cartouches de graisseur.",
+    "parts_replaced": [
+      "cartouche de graisseur"
+    ],
+    "cost_euros": 200.0
+  },
+  {
+    "ticket_id": "TKT-2026-0099",
+    "timestamp": "2026-06-16 19:22:00",
+    "machine_id": "M4",
+    "line_id": "L2",
+    "incident_type": "emergency",
+    "priority": "urgent",
+    "status": "in_progress",
+    "downtime_hours": 6.75,
+    "technician_id": "TECH-004",
+    "root_cause": "Court-circuit dans le panneau de commande électrique causé par l'humidité. Plusieurs relais ont été endommagés.",
+    "action_taken": "Séchage du panneau de commande et remplacement des relais défaillants. Amélioration de la ventilation et installation de déshumidificateur.",
+    "parts_replaced": [
+      "relais électromagnétique",
+      "condensateur",
+      "câblage endommagé"
+    ],
+    "cost_euros": 1425.0
+  },
+  {
+    "ticket_id": "TKT-2026-0100",
+    "timestamp": "2026-07-13 02:43:31",
+    "machine_id": "M1",
+    "line_id": "L4",
+    "incident_type": "corrective",
+    "priority": "high",
+    "status": "closed",
+    "downtime_hours": 3.0,
+    "technician_id": "TECH-005",
+    "root_cause": "Accumulation de poussière de plâtre dans le système de filtration de l'air. Les filtres étaient obstrués.",
+    "action_taken": "Nettoyage complet du système de filtration et remplacement des filtres usés. Installation d'un filtre supplémentaire.",
+    "parts_replaced": [
+      "filtre air principal",
+      "filtre air secondaire"
+    ],
+    "cost_euros": 380.0
+  },
+  {
+    "ticket_id": "TKT-2026-0101",
+    "timestamp": "2026-05-28 23:05:46",
+    "machine_id": "M5",
+    "line_id": "L3",
+    "incident_type": "breakdown",
+    "priority": "urgent",
+    "status": "closed",
+    "downtime_hours": 7.5,
+    "technician_id": "TECH-001",
+    "root_cause": "Défaillance de la pompe centrifuge du système de circulation d'eau de refroidissement. Les aubes étaient fissurées.",
+    "action_taken": "Remplacement complet de la pompe et des joints d'étanchéité. Nettoyage du circuit de refroidissement.",
+    "parts_replaced": [
+      "pompe centrifuge",
+      "joints d'étanchéité",
+      "tuyauterie endommagée"
+    ],
+    "cost_euros": 2875.5
+  },
+  {
+    "ticket_id": "TKT-2026-0102",
+    "timestamp": "2026-04-16 16:04:10",
+    "machine_id": "M2",
+    "line_id": "L1",
+    "incident_type": "preventive",
+    "priority": "medium",
+    "status": "closed",
+    "downtime_hours": 2.0,
+    "technician_id": "TECH-002",
+    "root_cause": "Maintenance préventive trimestrielle programmée. Inspection du système de sécurité et des dispositifs d'arrêt d'urgence.",
+    "action_taken": "Test complet du système de sécurité, nettoyage des boutons d'arrêt d'urgence et lubrification des mécanismes de verrouillage.",
+    "parts_replaced": [],
+    "cost_euros": 250.0
+  },
+  {
+    "ticket_id": "TKT-2026-0103",
+    "timestamp": "2026-03-17 20:03:57",
+    "machine_id": "M3",
+    "line_id": "L2",
+    "incident_type": "corrective",
+    "priority": "medium",
+    "status": "closed",
+    "downtime_hours": 1.75,
+    "technician_id": "TECH-003",
+    "root_cause": "Courroie de distribution mal alignée causant un bruit anormal. Les poulies n'étaient pas concentriques.",
+    "action_taken": "Réalignement des poulies et ajustement de la courroie de distribution. Contrôle de l'usure et remplacement si nécessaire.",
+    "parts_replaced": [
+      "courroie de distribution"
+    ],
+    "cost_euros": 425.75
+  },
+  {
+    "ticket_id": "TKT-2026-0104",
+    "timestamp": "2026-03-05 21:31:28",
+    "machine_id": "M4",
+    "line_id": "L4",
+    "incident_type": "breakdown",
+    "priority": "high",
+    "status": "closed",
+    "downtime_hours": 4.5,
+    "technician_id": "TECH-004",
+    "root_cause": "Déplacement du plateau de pression dû à l'usure des glissières linéaires. Les galets de guidage étaient endommagés.",
+    "action_taken": "Remplacement des glissières linéaires et des galets de guidage. Réalignement complet du plateau de pression.",
+    "parts_replaced": [
+      "glissière linéaire",
+      "galets de guidage",
+      "joints de protection"
+    ],
+    "cost_euros": 1650.0
+  },
+  {
+    "ticket_id": "TKT-2026-0105",
+    "timestamp": "2026-04-06 19:23:30",
+    "machine_id": "M1",
+    "line_id": "L3",
+    "incident_type": "preventive",
+    "priority": "low",
+    "status": "closed",
+    "downtime_hours": 1.25,
+    "technician_id": "TECH-005",
+    "root_cause": "Entretien programmé du système de lubrification automatique. Vérification des réservoirs et des débits.",
+    "action_taken": "Remplissage des réservoirs de lubrifiant et vérification de tous les points de lubrification. Nettoyage des gicleurs.",
+    "parts_replaced": [],
+    "cost_euros": 175.0
+  }
+]

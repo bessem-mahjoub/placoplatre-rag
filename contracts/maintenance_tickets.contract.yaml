@@ -1,0 +1,72 @@
+dataset: maintenance_tickets
+version: 1.0.0
+description: >
+  Tickets d'incidents et de maintenance (préventive, corrective, panne,
+  urgence) sur les machines M1-M5 des lignes L1-L4.
+owner: data-engineering-pfe
+data_file: maintenance_tickets.json
+primary_key: ticket_id
+sla:
+  freshness_hours: 24
+  min_records_per_run: 1
+
+fields:
+  - name: ticket_id
+    type: string
+    required: true
+    unique: true
+    pattern: "^TKT-\\d{4}-\\d{4}$"
+  - name: timestamp
+    type: datetime
+    format: "%Y-%m-%d %H:%M:%S"
+    required: true
+  - name: machine_id
+    type: string
+    required: true
+    enum: [M1, M2, M3, M4, M5]
+  - name: line_id
+    type: string
+    required: true
+    enum: [L1, L2, L3, L4]
+  - name: incident_type
+    type: string
+    required: true
+    enum: [breakdown, corrective, emergency, preventive]
+  - name: priority
+    type: string
+    required: true
+    enum: [low, medium, high, urgent]
+  - name: status
+    type: string
+    required: true
+    enum: [open, in_progress, closed]
+  - name: downtime_hours
+    type: float
+    required: true
+    min: 0
+    max: 24
+  - name: technician_id
+    type: string
+    required: true
+    pattern: "^TECH-\\d{3}$"
+  - name: root_cause
+    type: string
+    required: true
+  - name: action_taken
+    type: string
+    required: true
+  - name: parts_replaced
+    type: array
+    required: true
+    description: Peut être une liste vide si aucune pièce n'a été remplacée.
+  - name: cost_euros
+    type: float
+    required: true
+    min: 0
+
+business_rules:
+  - name: closed_ticket_has_action_taken
+    expression: "status != 'closed' or len(action_taken) > 0"
+    description: >
+      Un ticket fermé doit documenter l'action réalisée (validé sur les 15
+      enregistrements de référence).

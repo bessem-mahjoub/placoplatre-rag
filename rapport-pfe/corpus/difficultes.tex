@@ -1,0 +1,34 @@
+\chapter{Difficultés techniques rencontrées et solutions apportées}
+
+% Source : journal-complet-pfe-placoplatre-rag.md, Partie F.2
+% Les 10 difficultés sont déjà documentées en détail dans le journal (avec
+% cause, diagnostic, fix, et retest) : il s'agit ici de les mettre en forme
+% pour le rapport, dans l'ordre chronologique.
+
+    \section{Difficultés liées à l'environnement et à la configuration}
+        % 1. .gitignore en UTF-16 -> secret .env committé par erreur (B.4)
+        % 2. Driver Bolt Neo4j bloqué en local (probable antivirus) (C.4, C.6)
+        % 3. Mauvais nom d'utilisateur Neo4j confondu avec une expiration de
+        %    credentials (C.7)
+
+    \section{Difficultés liées au pipeline de données}
+        % 4. Répertoire de travail implicite dans Airflow -> 0 message Kafka
+        %    envoyé malgré un statut "vert" (C.3)
+        % 5. Unités non standard générées par l'IA, détectées par les Data
+        %    Contracts (C.2)
+        % 6. Double préfixe de nom de table DuckDB (E.5)
+
+    \section{Difficultés liées à la modélisation du graphe}
+        % 7. Hypothèse de modélisation fausse ("1 machine = 1 ligne") (D.3)
+
+    \section{Difficultés liées au chatbot GraphRAG}
+        % 8. Décalage entre le schéma décrit au LLM et les vraies données ->
+        %    requêtes silencieusement fausses (E.3)
+        % 9. Absence de mémoire de conversation (E.8)
+        % 10. Hallucination d'exemples plausibles mais faux dans les
+        %     messages de refus (E.9)
+
+    \section{Synthèse et enseignements transversaux}
+        % Fil conducteur : hypothèse non vérifiée sur un nom exact/format,
+        % ou confiance excessive dans ce qu'un LLM "devrait" savoir/faire
+        % sans vérification empirique. Cf. paragraphe de synthèse F.2.

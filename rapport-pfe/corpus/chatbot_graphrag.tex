@@ -1,0 +1,39 @@
+\chapter{Chatbot GraphRAG (S3 et S4)}
+
+% Source : journal-complet-pfe-placoplatre-rag.md, Partie E
+
+    \section{Principe du GraphRAG}
+        % Question en langage naturel -> Cypher généré par Claude ->
+        % exécution sur Neo4j -> réponse rédigée par Claude à partir du
+        % résultat. Rôle de chaque brique (tableau E.1).
+
+    \section{Pipeline retriever et génération de réponse}
+        % graph\_retriever.py (question -> Cypher -> résultat),
+        % answer\_generator.py (résultat -> réponse rédigée, consigne
+        % anti-hallucination).
+
+    \section{Orchestration avec LangChain}
+        % ChatAnthropic, ChatPromptTemplate, chaînes LCEL (opérateur \textbar).
+        % Fonction principale answer\_question().
+
+    \section{Exposition en API et interface utilisateur}
+        % Backend FastAPI (POST /chat, GET /health), interface Streamlit
+        % (affichage de la requête Cypher générée, note d'auto-correction).
+
+    \section{Robustesse : KPI DuckDB et auto-correction du Cypher}
+        % KPI Gold en contexte complémentaire (E.5), auto-correction d'un
+        % Cypher invalide via une seule tentative de retry (E.6).
+
+    \section{Mémoire de conversation (S4)}
+        % Problème initial : questions de suivi elliptiques ("lesquelles ?")
+        % non résolues. Fix : historique court (5 derniers échanges) injecté
+        % dans les prompts, propagé API + interface (E.8).
+
+    \section{Comportement anti-hallucination}
+        % Refus correct sur les questions hors-sujet ou sur des données
+        % inexistantes (E.4). Faille plus subtile détectée et corrigée :
+        % exemples inventés dans les messages de refus (E.9).
+
+    \section{Dockerisation du chatbot (S4)}
+        % Image partagée API + interface, intégration au docker-compose.yml
+        % existant, communication inter-conteneurs par nom de service (E.10).

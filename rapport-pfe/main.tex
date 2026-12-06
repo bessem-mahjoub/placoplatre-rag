@@ -1,0 +1,47 @@
+\documentclass[10pt,a4paper,openany, twoside]{book}
+\usepackage{sty/aivancity}
+
+\def\enterpriselogo{sty/img/placobot_logo.png}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%            PLEASE, DO NOT WRITE ANYTHING HERE OR IN THE STY FILES          %%
+%%                                                                            %%
+%%     - UPDATE THE FOLLOWING FILES (DO NOT CHANGE THEIR NAME)                %%
+%%         + INFORMATION (LECTURE, GROUP, ...)      meta/settings             %%
+%%         + LANGUAGE (EN/FR)                       meta/settings             %%
+%%         + CHAPTERS TO DISPLAY                    meta/toc                  %%
+%%                                                                            %%
+%%     - PUT YOUR FILES IN THE FOLLOWING DIRECTORIES                          %%
+%%         + IMAGES: lectures/<module>/img/                                   %%
+%%         + LECTURES: lectures/<module>/<chapter>/<lang>                     %%
+%%                                                                            %%
+%%      This style use hierarchical toc (table of contents)                   %%
+%%      to manage independant modules/courses. You can use                    %%
+%%      toc with \def to specify which content to load and                    %%
+%%      \lectures  to  load  every  files of the specified                    %%
+%%      course. If you don't want to use the toc approach,                    %%
+%%      use this style as any other.                                          %%
+%%                                                          - E.MAUFFRET      %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% TODO Bassem : le titre ci-dessous est une proposition de départ, à ajuster
+% librement (il peut aussi être affiné une fois le rapport rédigé).
+\title{Plateforme Data Engineering temps réel et chatbot GraphRAG pour l'industrie du plâtre}
+\setsubtitle{De l'ingestion des données à la restitution en langage naturel}
+\date{2025-2026}
+\author{Bassem Mahjoub}
+
+\setgroup{MSc DE.2}
+\setlang{fr}
+\setcourse{pfe}
+
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue}
+
+\begin{document}
+\maketitle
+\input{corpus/page_de_garde}
+\tableofcontents
+% Comment or remove to ignore the automatic input of files in corpus folder
+\corpus
+
+\bibliographystyle{alpha}
+\bibliography{corpus/ref}
+\end{document}

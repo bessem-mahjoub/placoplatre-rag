@@ -1,0 +1,69 @@
+dataset: production_reports
+version: 1.0.0
+description: >
+  Rapports de production journaliers par ligne (L1-L4) et type de plaque
+  (BA13, BA18, BA25, AquaBoard, FireStop).
+owner: data-engineering-pfe
+data_file: production_reports.json
+primary_key: report_id
+sla:
+  freshness_hours: 24
+  min_records_per_run: 1
+
+fields:
+  - name: report_id
+    type: string
+    required: true
+    unique: true
+    pattern: "^RPT-\\d{4}-\\d{4}$"
+    description: Identifiant unique du rapport de production.
+  - name: timestamp
+    type: datetime
+    format: "%Y-%m-%d %H:%M:%S"
+    required: true
+  - name: line_id
+    type: string
+    required: true
+    enum: [L1, L2, L3, L4]
+  - name: product_type
+    type: string
+    required: true
+    enum: [BA13, BA18, BA25, AquaBoard, FireStop]
+  - name: boards_produced
+    type: integer
+    required: true
+    min: 0
+    max: 5000
+  - name: boards_rejected
+    type: integer
+    required: true
+    min: 0
+  - name: defect_rate
+    type: float
+    required: true
+    min: 0.0
+    max: 1.0
+  - name: shift
+    type: string
+    required: true
+    enum: [morning, afternoon, night]
+  - name: operator_id
+    type: string
+    required: true
+    pattern: "^OP-\\d{3}$"
+  - name: notes
+    type: string
+    required: false
+    nullable: true
+
+business_rules:
+  - name: rejected_not_greater_than_produced
+    expression: "boards_rejected <= boards_produced"
+    description: >
+      Le nombre de plaques rejetées ne peut pas dépasser le nombre de
+      plaques produites.
+  - name: defect_rate_consistency
+    expression: "abs(defect_rate - (boards_rejected / boards_produced if boards_produced else 0)) < 0.01"
+    description: >
+      Le taux de défaut déclaré doit correspondre au ratio
+      rejetées/produites, avec une tolérance de 1%.

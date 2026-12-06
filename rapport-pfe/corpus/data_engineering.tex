@@ -1,0 +1,27 @@
+\chapter{Ingestion et fondations des données (S1)}
+
+% Source : journal-complet-pfe-placoplatre-rag.md, Partie C
+
+    \section{Génération de données synthétiques par IA}
+        % Pourquoi des données synthétiques (confidentialité), génération
+        % via Claude API, 4 domaines de données (production, qualité,
+        % maintenance, capteurs IoT).
+
+    \section{Data Contracts}
+        % Contrats YAML construits à partir de l'inspection réelle des
+        % données, validateur Python, tests positifs et négatifs.
+        % Preuve d'utilité concrète : détection d'unités non standard
+        % générées par l'IA (cf. C.2).
+
+    \section{Ingestion en streaming avec Kafka}
+        % Kafka producer, 80 messages/run. Bug du répertoire de travail
+        % implicite dans Airflow (cf. chapitre Difficultés).
+
+    \section{Mise en place de Neo4j AuraDB}
+        % Instance AuraDB Free, blocage du driver Bolt en local (probable
+        % antivirus), décision de contourner via la Query API HTTP.
+
+    \section{Couche analytique DuckDB}
+        % Export des tables Gold de Fabric vers DuckDB, bugs rencontrés et
+        % corrigés (credential DataLakeServiceClient, GUID Lakehouse,
+        % pyarrow manquant).
